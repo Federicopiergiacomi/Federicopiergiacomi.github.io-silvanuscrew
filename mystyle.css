@@ -5,6 +5,10 @@
   --sil-ink: #18201C;       
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 /* 1. Set the tone and ensure overall readability */
 body {
   margin: 0;
@@ -14,13 +18,17 @@ body {
 }
 
 .site-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 1.5rem;
-  padding: 0.9rem 2rem;
-  background-color: rgba(238, 241, 236, 0.88); 
-  border-bottom: 1px solid rgba(31, 78, 61, 0.12);
+  gap: 2rem;
+  padding: 0.9rem 2.5rem;
+  background-color: rgba(238, 241, 236, 0.92);
+  backdrop-filter: blur(4px);
+  border-bottom: 1px solid rgba(31, 78, 61, 0.15);
 }
 
 .site-logo img {
@@ -32,7 +40,7 @@ body {
 .site-nav ul {
   list-style: none;
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   gap: 1.5rem;
   margin: 0;
   padding: 0;
@@ -42,12 +50,57 @@ body {
   text-decoration: none;
   color: var(--sil-ink);
   font-weight: 500;
-  transition: color 0.2s ease;
+  white-space: nowrap;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 .site-nav a:hover,
 .site-nav a:focus-visible {
   color: var(--sil-accent);
+}
+
+/* The currently open page is highlighted in orange */
+.site-nav a.active {
+  color: var(--sil-accent);
+  border-bottom-color: var(--sil-accent);
+}
+
+/* Zone 3: ‘Contact us’ button on the right */
+.nav-cta {
+  display: inline-block;
+  flex-shrink: 0;
+  white-space: nowrap;
+  background-color: var(--sil-secondary);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.55rem 1.05rem;
+  border-radius: 6px;
+  transition: background-color 0.15s ease;
+}
+
+.nav-cta:hover,
+.nav-cta:focus-visible {
+  background-color: #16392c;
+}
+
+/* Adaptation for small screens */
+@media (max-width: 768px) {
+  .site-topbar {
+    padding: 0.85rem 1.25rem;
+    gap: 1rem;
+  }
+
+  .site-nav ul {
+    gap: 1.1rem;
+  }
+
+  .nav-cta {
+    display: none;
+  }
 }
 
 h1, h2, h3 {
@@ -430,5 +483,95 @@ h1, h2, h3 {
     border-bottom: 1px solid rgba(255, 255, 255, 0.35);
     padding-right: 0;
     padding-bottom: 30px;
+  }
+}
+
+/* --- About Us Page --- */
+
+.about-container {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.about-hero {
+  background-color: var(--sil-secondary);
+  color: var(--sil-primary);
+  padding: 4rem 2rem;
+}
+
+.about-hero h1 {
+  color: var(--sil-primary);
+  font-size: clamp(2.1rem, 4.5vw, 3.3rem);
+  margin: 0 0 1rem;
+}
+
+.about-hero p {
+  max-width: 60ch;
+  font-size: 1.15rem;
+  margin: 0;
+  opacity: 0.92;
+}
+
+.about-crew-section {
+  padding: 4rem 2rem;
+  background-color: var(--sil-primary);
+}
+
+/* Riquadro della foto di gruppo */
+.crew-photo-frame {
+  margin: 0 0 3rem;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(31, 78, 61, 0.15);
+  background-color: #ffffff;
+}
+
+.crew-photo-frame img {
+  display: block;
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+  object-position: top;
+}
+
+.crew-photo-frame figcaption {
+  padding: 0.9rem 1.5rem;
+  font-size: 0.9rem;
+  color: rgba(24, 32, 28, 0.8);
+  border-top: 1px solid rgba(31, 78, 61, 0.1);
+}
+
+.crew-intro {
+  max-width: 860px;          
+  margin: 0 auto 2.5rem;     
+  text-align: center;        
+}
+
+.crew-intro h2 {
+  font-size: clamp(1.75rem, 3vw, 2.3rem);
+  margin: 0 0 1rem;
+}
+
+/* Colonne affiancate con Flexbox */
+.crew-columns {
+  display: flex;
+  gap: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(31, 78, 61, 0.15);
+}
+
+.crew-column {
+  flex: 1;
+}
+
+.crew-column h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+@media (max-width: 768px) {
+  .crew-columns {
+    flex-direction: column;
+    gap: 1.75rem;
   }
 }

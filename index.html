@@ -9,19 +9,26 @@
 </head>
 
 <body>
-  <div class="site-topbar">
-    <a href="#" class="site-logo" aria-label="Silvanusproject Home">
-      <img src="img/silvanusproject-logo.svg" alt="Silvanusproject logo">
-    </a>
+  <!-- Barra di navigazione superiore (3 zone: logo, link, pulsante) -->
+<header class="site-topbar">
+  <!-- Zona 1: Logo cliccabile che porta alla Home -->
+  <a href="index.html" class="site-logo" aria-label="Silvanusproject Home">
+    <img src="img/silvanusproject-logo.svg" alt="Silvanusproject logo">
+  </a>
 
-    <nav class="site-nav" aria-label="Main navigation">
-      <ul>
-        <li><a href="about-us.html">about us</a></li>
-        <li><a href="#happy-consumer">happy consumers</a></li>
-        <li><a href="#travel-blogs">travel blogs</a></li>
-      </ul>
-    </nav>
-  </div>
+  <!-- Zona 2: Link di navigazione (pagina corrente evidenziata con class="active") -->
+  <nav class="site-nav" aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html" class="active" aria-current="page">home</a></li>
+      <li><a href="about-us.html">about us</a></li>
+      <li><a href="#happy-consumer">happy consumers</a></li>
+      <li><a href="#travel-blogs">travel blogs</a></li>
+    </ul>
+  </nav>
+
+  <!-- Zona 3: Pulsante di contatto a destra -->
+  <a href="#contact" class="nav-cta">Contact us</a>
+</header>
 
   <header class="hero-silvanus">
     <div class="hero-content">
@@ -107,6 +114,7 @@
   </section>
 
   <footer class="site-footer">
+    <footer id="contact" class="site-footer"></footer>
     <div class="footer-container">
 
       <div class="footer-left">
@@ -114,7 +122,7 @@
           <div class="footer-company">
             <h3>Company</h3>
             <ul class="footer-list">
-              <li><a href="#">About us</a></li>
+              <li><a href="about-us.html">About us</a></li>
               <li><a href="#">Happy customers</a></li>
               <li><a href="#">Travel blogs</a></li>
             </ul>

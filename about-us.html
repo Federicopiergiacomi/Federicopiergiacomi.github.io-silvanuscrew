@@ -9,8 +9,161 @@
 </head>
 
 <body>
-<h1 id="prova">PROVA</h1>
-<p>SEZIONE ABOUT-US - VEDON</p>
-<p>testo della pagina</p>
+<!-- Barra di navigazione superiore identica a index.html -->
+<header class="site-topbar">
+  <!-- Zona 1: Cliccando sul logo si torna alla Home -->
+  <a href="index.html" class="site-logo" aria-label="Silvanusproject Home">
+    <img src="img/silvanusproject-logo.svg" alt="Silvanusproject logo">
+  </a>
+
+  <!-- Zona 2: Link di navigazione -->
+  <nav class="site-nav" aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html">home</a></li>
+      <li><a href="about-us.html" class="active" aria-current="page">about us</a></li>
+      <li><a href="index.html#happy-consumer">happy consumers</a></li>
+      <li><a href="index.html#travel-blogs">travel blogs</a></li>
+    </ul>
+  </nav>
+
+  <!-- Zone 3: Contact us-button switch -->
+  <a href="#contact" class="nav-cta">Contact us</a>
+</header>
+
+<main>
+  <!-- Header for the ‘About Us’ page -->
+  <section class="about-hero">
+    <div class="about-container">
+      <h1>About Silvanusproject</h1>
+      <p>
+        Built for micro-wineries working on slopes over 30%, where skilled hands matter more than standard machinery.
+      </p>
+    </div>
+  </section>
+
+  <!-- Sezione foto di gruppo + spiegazione del valore per le aziende -->
+  <section class="about-crew-section" aria-labelledby="crew-heading">
+    <div class="about-container">
+
+      <!-- Foto di gruppo dei viticoltori -->
+      <figure class="crew-photo-frame">
+        <img src="img/crew-group.jpg" alt="Trained Silvanusproject vineyard crew working along steep terraced rows">
+        <figcaption>
+          Our trained slope crews working together along terraced hillside rows during peak seasonal windows.
+        </figcaption>
+      </figure>
+
+      <!-- Testo introduttivo: cosa hanno in più i nostri viticoltori -->
+      <div class="crew-intro">
+        <h2 id="crew-heading">Why our steep-slope crews make the difference</h2>
+        <p>
+          Working on these steep slopes requires far more than generic farm labor. Hero vineyard workers receive dedicated training for hillside and terraced conditions, operate with full safety equipment and insurance, carry an identifiable crew badge, and are regularly employed by us with full legal protections.
+        </p>
+      </div>
+
+      <!-- Due colonne affiancate con Flexbox: cosa offrono e valore aggiunto -->
+      <div class="crew-columns">
+        <div class="crew-column">
+          <h3>What our crews offer</h3>
+          <p>
+            We cover every high-intensity seasonal peak—pruning, tying, suckering, and hand harvesting—arriving on the exact days your vineyard needs intervention. Alongside fieldwork, crews bring shared steep-slope tools on a pay-per-use basis and leave a clear report of all hours completed.
+          </p>
+        </div>
+
+        <div class="crew-column">
+          <h3>Added value for your winery</h3>
+          <p>
+            <strong>Pay only for the hours you need, when you need them.</strong> By turning year-round staffing into a variable cost, small 1–5 hectare wineries avoid off-season payroll, recruiting, training, and contract paperwork—while reducing legal risk and never missing critical windows like tying or harvest.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+<footer id="contact" class="site-footer">
+    <div class="footer-container">
+
+      <div class="footer-left">
+        <div class="footer-links-wrapper">
+          <div class="footer-company">
+            <h3>Company</h3>
+            <ul class="footer-list">
+              <li><a href="about-us.html">About us</a></li>
+              <li><a href="index.html#happy-consumer">Happy customers</a></li>
+              <li><a href="index.html#travel-blogs">Travel blogs</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-contacts">
+            <h3>Contacts</h3>
+            <ul class="footer-list">
+              <li>Via delle Vigne Alte, 18</li>
+              <li>Valdobbiadene (TV)</li>
+              <li>Italia</li>
+              <li>+39 000 000 0000</li>
+              <li>info@silvanusproject.example.com</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Logo + Social aligned at the bottom -->
+        <div class="footer-bottom-row">
+          <div class="footer-logo">
+            <img src="img/silvanusproject-logo.svg" alt="Silvanus Project Logo">
+          </div>
+
+          <div class="footer-social">
+            <h3>Follow us on social media</h3>
+            <div class="social-icons">
+              <a href="#" aria-label="Instagram">IG</a>
+              <a href="#" aria-label="Facebook">FB</a>
+              <a href="#" aria-label="LinkedIn">IN</a>
+              <a href="#" aria-label="YouTube">YT</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-right">
+        <h3>request information</h3>
+        <form name="infoForm" onsubmit="return handleFormSubmit(event)">
+          <div class="form-row">
+            <input type="text" name="nome" placeholder="Nome" required>
+            <input type="text" name="cognome" placeholder="Cognome" required>
+          </div>
+          <input type="email" name="email" placeholder="Email" required>
+          <textarea name="messaggio" placeholder="Messaggio" rows="4" required></textarea>
+          <button type="submit">Send</button>
+        </form>
+        <p id="form-feedback"></p>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    function handleFormSubmit(event) {
+      event.preventDefault();
+
+      const form = document.forms["infoForm"];
+
+      const nome = form.elements["nome"].value.trim();
+      const cognome = form.elements["cognome"].value.trim();
+      const email = form.elements["email"].value.trim();
+      const messaggio = form.elements["messaggio"].value.trim();
+
+      if (nome === "" || cognome === "" || email === "" || messaggio === "") {
+        alert("Compila tutti i campi prima di inviare.");
+        return false;
+      }
+
+      document.getElementById("form-feedback").textContent =
+        "Grazie " + nome + " " + cognome + ", la tua richiesta è stata registrata.";
+      form.reset();
+
+      return false;
+    }
+  </script>
 </body>
 </html>
