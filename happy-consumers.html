@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <link rel="stylesheet" href="mystyle.css">
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>happy-consumers</title>
+</head>
+
+<body>
+<!-- Barra di navigazione superiore identica a index.html -->
+<header class="site-topbar">
+  <!-- Zona 1: Cliccando sul logo si torna alla Home -->
+  <a href="index.html" class="site-logo" aria-label="Silvanusproject Home">
+    <img src="img/silvanusproject-logo.svg" alt="Silvanusproject logo">
+  </a>
+
+  <!-- Zona 2: Link di navigazione -->
+  <nav class="site-nav" aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html">home</a></li>
+      <li><a href="about-us.html">about us</a></li>
+      <li><a href="happy-consumers.html" class="active" aria-current="page">happy consumers</a></li>
+      <li><a href="index.html#travel-blogs">travel blogs</a></li>
+    </ul>
+  </nav>
+
+  <!-- Zone 3: Contact us-button switch -->
+  <a href="#contact" class="nav-cta">Contact us</a>
+</header>
+
+<main>
+  <!-- Intestazione coerente con About Us -->
+  <section class="about-hero">
+    <div class="about-container">
+      <h1>Happy Consumers</h1>
+      <p>
+        B2B feedback from steep-slope estates and small wineries using our trained fieldwork crews.
+      </p>
+    </div>
+  </section>
+
+  <!-- Riquadro riepilogo + griglia di 3 recensioni B2B -->
+  <section class="reviews-section" aria-labelledby="reviews-heading">
+    <div class="reviews-box">
+
+      <!-- Barra superiore di riepilogo -->
+      <div class="reviews-summary">
+        <div class="reviews-score-wrap">
+          <span class="reviews-score">4.8</span>
+          <div>
+            <div class="reviews-stars" aria-label="4 out of 5 stars">
+              <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="star-muted">&#9733;</span>
+            </div>
+            <p id="reviews-heading" class="reviews-count">
+              Based on 128 B2B engagements &middot; Illustrative summary
+            </p>
+          </div>
+        </div>
+
+        <div class="reviews-highlight">
+          <strong>98% satisfied estates</strong>
+          <span>On-schedule pruning, tying &amp; harvest windows</span>
+        </div>
+      </div>
+
+      <!-- 3 cards side by side using Flexbox -->
+      <div class="reviews-flex">
+
+        <!-- Review 1 -->
+        <article class="review-card">
+          <div>
+            <div class="review-meta">
+              <div class="reviews-stars" aria-label="5 out of 5 stars">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              </div>
+              <span class="review-date">14 Nov 2026</span>
+            </div>
+            <p class="review-quote">
+              &ldquo;We needed six slope-trained workers for a two-day tying window on 40% terraced rows. The crew arrived equipped, worked safely on the slope, and left a clear hour report.&rdquo;
+            </p>
+          </div>
+
+          <div class="review-author">
+            <div class="author-initials" aria-hidden="true">RM</div>
+            <div>
+              <strong>Riccardo Montelari</strong>
+              <span>Owner &middot; Terraced Estate (3.2 ha)</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Review 2 -->
+        <article class="review-card">
+          <div>
+            <div class="review-meta">
+              <div class="reviews-stars" aria-label="5 out of 5 stars">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              </div>
+              <span class="review-date">2 Nov 2026</span>
+            </div>
+            <p class="review-quote">
+              &ldquo;Keeping year-round staff for seasonal peaks made no financial sense. Paying only for exact fieldwork hours&mdash;with contracts and safety managed by Silvanusproject&mdash;cut our overhead.&rdquo;
+            </p>
+          </div>
+
+          <div class="review-author">
+            <div class="author-initials" aria-hidden="true">MB</div>
+            <div>
+              <strong>Matteo Bellarosi</strong>
+              <span>Vineyard Manager &middot; Steep-Slope Winery</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Review 3 -->
+        <article class="review-card">
+          <div>
+            <div class="review-meta">
+              <div class="reviews-stars" aria-label="4 out of 5 stars">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="star-muted">&#9733;</span>
+              </div>
+              <span class="review-date">21 Oct 2026</span>
+            </div>
+            <p class="review-quote">
+              &ldquo;Reliable harvest crew plus shared hillside equipment on pay-per-use terms kept picking on schedule. Only small note was updating steep-access instructions on day one.&rdquo;
+            </p>
+          </div>
+
+          <div class="review-author">
+            <div class="author-initials" aria-hidden="true">LV</div>
+            <div>
+              <strong>Lorenzo Valdieri</strong>
+              <span>Operations Lead &middot; Mountain Cellar</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact" class="site-footer">
+    <div class="footer-container">
+
+      <div class="footer-left">
+        <div class="footer-links-wrapper">
+          <div class="footer-company">
+            <h3>Company</h3>
+            <ul class="footer-list">
+              <li><a href="about-us.html">About us</a></li>
+              <li><a href="happy-consumers.html">Happy customers</a></li>
+              <li><a href="index.html#travel-blogs">Travel blogs</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-contacts">
+            <h3>Contacts</h3>
+            <ul class="footer-list">
+              <li>Via delle Vigne Alte, 18</li>
+              <li>Valdobbiadene (TV)</li>
+              <li>Italia</li>
+              <li>+39 000 000 0000</li>
+              <li>info@silvanusproject.example.com</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Logo + Social aligned at the bottom -->
+        <div class="footer-bottom-row">
+          <div class="footer-logo">
+            <img src="img/silvanusproject-logo.svg" alt="Silvanus Project Logo">
+          </div>
+
+          <div class="footer-social">
+            <h3>Follow us on social media</h3>
+            <div class="social-icons">
+              <a href="#" aria-label="Instagram">IG</a>
+              <a href="#" aria-label="Facebook">FB</a>
+              <a href="#" aria-label="LinkedIn">IN</a>
+              <a href="#" aria-label="YouTube">YT</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-right">
+        <h3>request information</h3>
+        <form name="infoForm" onsubmit="return handleFormSubmit(event)">
+          <div class="form-row">
+            <input type="text" name="nome" placeholder="Nome" required>
+            <input type="text" name="cognome" placeholder="Cognome" required>
+          </div>
+          <input type="email" name="email" placeholder="Email" required>
+          <textarea name="messaggio" placeholder="Messaggio" rows="4" required></textarea>
+          <button type="submit">Send</button>
+        </form>
+        <p id="form-feedback"></p>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    function handleFormSubmit(event) {
+      event.preventDefault();
+
+      const form = document.forms["infoForm"];
+
+      const nome = form.elements["nome"].value.trim();
+      const cognome = form.elements["cognome"].value.trim();
+      const email = form.elements["email"].value.trim();
+      const messaggio = form.elements["messaggio"].value.trim();
+
+      if (nome === "" || cognome === "" || email === "" || messaggio === "") {
+        alert("Compila tutti i campi prima di inviare.");
+        return false;
+      }
+
+      document.getElementById("form-feedback").textContent =
+        "Grazie " + nome + " " + cognome + ", la tua richiesta è stata registrata.";
+      form.reset();
+
+      return false;
+    }
+  </script>
+
+</body>
+</html>
