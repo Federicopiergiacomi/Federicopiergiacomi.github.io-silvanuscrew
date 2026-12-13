@@ -506,7 +506,7 @@ h1, h2, h3 {
 }
 
 .about-hero p {
-  max-width: 60ch;
+  max-width: 70ch;
   font-size: 1.15rem;
   margin: 0;
   opacity: 0.92;
@@ -517,7 +517,7 @@ h1, h2, h3 {
   background-color: var(--sil-primary);
 }
 
-/* Riquadro della foto di gruppo */
+/* Group photo box */
 .crew-photo-frame {
   margin: 0 0 3rem;
   border-radius: 8px;
@@ -552,7 +552,7 @@ h1, h2, h3 {
   margin: 0 0 1rem;
 }
 
-/* Colonne affiancate con Flexbox */
+/* Side-by-side columns with Flexbox */
 .crew-columns {
   display: flex;
   gap: 2.5rem;
@@ -895,4 +895,16 @@ h1, h2, h3 {
   font-weight: 600;
   color: var(--sil-secondary);
   text-decoration: none;
+}
+
+/* A simple banner for the cookie notice */
+.cookie-banner {
+  background-color: var(--sil-secondary);
+  color: var(--sil-primary);
+  font-size: 0.9rem;
+  padding: 0.45rem 2.5rem;
+}
+
+.cookie-banner:empty {
+  display: none;
 }

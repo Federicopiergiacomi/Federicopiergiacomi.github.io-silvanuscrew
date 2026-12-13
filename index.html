@@ -5,15 +5,18 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Silvanus Project</title>
+  <title>Silvanus Crew</title>
 </head>
 
 <body>
+  <!-- Cookie: simple welcome bar for recognised visitors -->
+  <div id="cookie-greeting" class="cookie-banner"></div>
+
   <!-- Barra di navigazione superiore (3 zone: logo, link, pulsante) -->
 <header class="site-topbar">
   <!-- Zona 1: Logo cliccabile che porta alla Home -->
-  <a href="index.html" class="site-logo" aria-label="Silvanusproject Home">
-    <img src="img/silvanusproject-logo.svg" alt="Silvanusproject logo">
+  <a href="index.html" class="site-logo" aria-label="Silvanuscrew Home">
+    <img src="img/Silvanuscrew-logo.png" alt="Silvanuscrew logo">
   </a>
 
   <!-- Zona 2: Link di navigazione (pagina corrente evidenziata con class="active") -->
@@ -135,7 +138,7 @@
               <li>Valdobbiadene (TV)</li>
               <li>Italia</li>
               <li>+39 000 000 0000</li>
-              <li>info@silvanusproject.example.com</li>
+              <li>info@silvanuscrew.example.com</li>
             </ul>
           </div>
         </div>
@@ -143,7 +146,7 @@
         <!-- Logo + Social aligned at the bottom -->
         <div class="footer-bottom-row">
           <div class="footer-logo">
-            <img src="img/silvanusproject-logo.svg" alt="Silvanus Project Logo">
+            <img src="img/Silvanuscrew-logo.png" alt="Silvanus Project Logo">
           </div>
 
           <div class="footer-social">
@@ -174,6 +177,52 @@
 
     </div>
   </footer>
+
+  <!-- 1. Script cookie (functions setCookie, getCookie, checkCookie) -->
+  <script>
+    function setCookie(cname, cvalue, exdays) {
+      const d = new Date();
+      d.setTime(d.getTime() + (exdays * 24 * 60 * 60 * 1000));
+      const expires = "expires=" + d.toUTCString();
+      document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
+    }
+
+    function getCookie(cname) {
+      const name = cname + "=";
+      const decodedCookie = decodeURIComponent(document.cookie);
+      const ca = decodedCookie.split(";");
+      for (let i = 0; i < ca.length; i++) {
+        let c = ca[i].trim();
+        if (c.indexOf(name) === 0) {
+          return c.substring(name.length, c.length);
+        }
+      }
+      return "";
+    }
+
+    function checkCookie() {
+      console.log("Now, the available cookies are:", document.cookie);
+      let user = getCookie("username");
+      const box = document.getElementById("cookie-greeting");
+
+      if (user != "") {
+        if (box) {
+          box.textContent = "Welcome back to Silvanuscrew, " + user + ".";
+        }
+      } else {
+        user = prompt("Welcome to Silvanuscrew. Please enter your name:", "");
+        console.log("User has entered " + user);
+        if (user != "" && user != null) {
+          setCookie("username", user, 365);
+          if (box) {
+            box.textContent = "Welcome to Silvanuscrew, " + user + ".";
+          }
+        }
+      }
+    }
+
+    checkCookie();
+  </script>
 
   <script>
     function handleFormSubmit(event) {
