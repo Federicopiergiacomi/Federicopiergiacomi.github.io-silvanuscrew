@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <link rel="stylesheet" href="mystyle.css">
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>travel-blogs</title>
+  
+</head>
+<body>
+<!-- Navigation bar -->
+<header class="site-topbar">
+  <!-- Zona 1: Cliccando sul logo si torna alla Home -->
+  <a href="index.html" class="site-logo" aria-label="Silvanusproject Home">
+    <img src="img/silvanusproject-logo.svg" alt="Silvanusproject logo">
+  </a>
+
+  <!-- Zone 2: Navigation links -->
+  <nav class="site-nav" aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html">home</a></li>
+      <li><a href="about-us.html">about us</a></li>
+      <li><a href="happy-consumers.html">happy consumers</a></li>
+      <li><a href="travel-blogs.html" class="active" aria-current="page">travel blogs</a></li>
+    </ul>
+  </nav>
+
+  <!-- Zone 3: Contact us-button switch -->
+  <a href="#contact" class="nav-cta">Contact us</a>
+</header>
+
+<main>
+  <section class="about-hero">
+    <div class="about-container">
+      <h1>Travel Blogs &amp; Field Notes</h1>
+      <p>
+        Seasonal dispatches from heroic winegrowing territories: slopes above 30%, high-altitude terraces, and the human rhythm of vineyard work.
+      </p>
+    </div>
+  </section>
+
+  <!-- Editorial section + Seasonal diary -->
+  <section class="blog-section" aria-labelledby="journal-heading">
+    <div class="blog-container">
+
+      <!-- 1. Main horizontal article (2-column Flexbox) -->
+      <article class="featured-post">
+        <div class="featured-media">
+          <!-- Salva nella cartella img/ una foto di vigneti terrazzati (es. da Pexels) -->
+          <img src="img/sunset-vineyard.jpg" alt="Steep terraced mountain vineyards">
+        </div>
+
+        <div class="featured-body">
+          <p class="post-meta">Heroic Territories &middot; Slope &gt; 30% &middot; 4 min read</p>
+          <h2>Why Steep Vineyards Are Travel Destinations Built by Hand</h2>
+          <p>
+            Behind every panoramic mountain vineyard lies over 70% manual labor cost. Follow how small family estates and trained seasonal crews keep terraced landscapes alive from winter pruning to autumn harvest.
+          </p>
+
+          <!-- Additional note hidden until you click ‘Read field note’ -->
+          <p id="note-featured" class="extra-note" hidden>
+            Terraced and mountain vineyards above 500 m preserve biodiversity and historic dry-stone walls, yet struggle most to find skilled seasonal workers. Silvanusproject bridges that gap with trained, regularly employed teams ready for each window.
+          </p>
+
+          <div class="post-actions">
+            <button type="button" class="btn-note" onclick="toggleNote('note-featured', this)">
+              Read field note
+            </button>
+            <a href="https://www.cervim.org/en/trademark" target="_blank" rel="noopener noreferrer" class="source-link">
+              CERVIM heroic criteria &rarr;
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Grid header + Filter buttons in JavaScript -->
+      <div class="journal-header">
+        <h2 id="journal-heading">Seasonal Field Journal</h2>
+
+        <div class="season-filters" role="group" aria-label="Filter field notes by season">
+          <button type="button" class="filter-btn active" onclick="filterSeason('all', this)">All</button>
+          <button type="button" class="filter-btn" onclick="filterSeason('winter', this)">Winter</button>
+          <button type="button" class="filter-btn" onclick="filterSeason('spring', this)">Spring</button>
+          <button type="button" class="filter-btn" onclick="filterSeason('summer', this)">Summer</button>
+          <button type="button" class="filter-btn" onclick="filterSeason('autumn', this)">Autumn</button>
+        </div>
+      </div>
+
+      <!-- 3. 2x2 grid of items -->
+      <div class="journal-flex">
+
+        <!-- Nota 1: Autumn -->
+        <article class="journal-card" data-season="autumn">
+          <div>
+            <p class="post-meta">
+              <strong class="season-tag">Autumn</strong> &middot; Valdobbiadene Hills &middot; 3 min read
+            </p>
+            <h3>600 Hours on Steep Hills: Inside the Hand Harvest</h3>
+            <p>
+              Why steep hillside rows require around 600 manual hours per hectare each year&mdash;four times the effort of flatland vineyards.
+            </p>
+            <p id="note-1" class="extra-note" hidden>
+              On slopes exceeding 30%, tractors and harvesters cannot safely operate between narrow terraced rows. Coordinated seasonal crews keep quality high without forcing micro-estates to carry year-round payroll.
+            </p>
+          </div>
+          <div class="post-actions">
+            <button type="button" class="btn-note" onclick="toggleNote('note-1', this)">Read field note</button>
+            <a href="https://travel.thewom.it/italia/veneto/treviso/vendemmia-valdobbiadene.html" target="_blank" rel="noopener noreferrer" class="source-link">
+              Valdobbiadene harvest data &rarr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Nota 2: Spring -->
+        <article class="journal-card" data-season="spring">
+          <div>
+            <p class="post-meta">
+              <strong class="season-tag">Spring</strong> &middot; Terraced Ridges (&gt;500 m) &middot; 3 min read
+            </p>
+            <h3>Two Days in May: Why Tying Windows Cannot Wait</h3>
+            <p>
+              Missing the right spring tying window costs a small winery far more than a few extra billed hours on the slope.
+            </p>
+            <p id="note-2" class="extra-note" hidden>
+              When shoots grow rapidly in late spring, wind exposure on high-altitude terraces can break unguided vines quickly. Deploying a trained six-person crew protects the whole season&rsquo;s canopy.
+            </p>
+          </div>
+          <div class="post-actions">
+            <button type="button" class="btn-note" onclick="toggleNote('note-2', this)">Read field note</button>
+            <a href="https://www.vinetur.com/en/amp/2026051499933/eu-backs-vineyard-robots-to-aid-struggling-wine-growers.html" target="_blank" rel="noopener noreferrer" class="source-link">
+              Vinetur on labor shortages &rarr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Nota 3: Summer -->
+        <article class="journal-card" data-season="summer">
+          <div>
+            <p class="post-meta">
+              <strong class="season-tag">Summer</strong> &middot; Neighboring Micro-Estates &middot; 2 min read
+            </p>
+            <h3>Sharing Safety Gear &amp; Tools Across Neighboring Cellars</h3>
+            <p>
+              How adjacent 1&ndash;5 hectare wineries cut equipment waste by paying per use instead of buying tools used ten days a year.
+            </p>
+            <p id="note-3" class="extra-note" hidden>
+              Small family vineyards rarely need to own full sets of slope-safety harnesses and specialized equipment individually. Shared toolkits move with the crew from one neighboring estate to the next.
+            </p>
+          </div>
+          <div class="post-actions">
+            <button type="button" class="btn-note" onclick="toggleNote('note-3', this)">Read field note</button>
+            <a href="https://www.mondomacchina.it/en/mechanization-for-heroic-agriculture-c4221" target="_blank" rel="noopener noreferrer" class="source-link">
+              Mondo Macchina on slope tools &rarr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Nota 4: Winter -->
+        <article class="journal-card" data-season="winter">
+          <div>
+            <p class="post-meta">
+              <strong class="season-tag">Winter</strong> &middot; Mountain Vineyards &middot; 3 min read
+            </p>
+            <h3>Winter Pruning: Where Human Judgment Still Leads</h3>
+            <p>
+              Autonomous prototypes help on flat rows, yet dry-stone terraces still rely on skilled hands reading every vine.
+            </p>
+            <p id="note-4" class="extra-note" hidden>
+              Even as vineyard robotics advance on uniform slopes, older terraced plots demand individual vine-by-vine pruning decisions. Trained crews preserve traditional knowledge while keeping seasonal work predictable.
+            </p>
+          </div>
+          <div class="post-actions">
+            <button type="button" class="btn-note" onclick="toggleNote('note-4', this)">Read field note</button>
+            <a href="https://www.cordis.europa.eu/article/id/464732-55-supporting-growers-to-keep-europe-s-wine-flowing" target="_blank" rel="noopener noreferrer" class="source-link">
+              EU CORDIS vineyard research &rarr;
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact" class="site-footer">
+    <div class="footer-container">
+
+      <div class="footer-left">
+        <div class="footer-links-wrapper">
+          <div class="footer-company">
+            <h3>Company</h3>
+            <ul class="footer-list">
+              <li><a href="about-us.html">About us</a></li>
+              <li><a href="happy-consumers.html">Happy customers</a></li>
+              <li><a href="travel-blogs.html">Travel blogs</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-contacts">
+            <h3>Contacts</h3>
+            <ul class="footer-list">
+              <li>Via delle Vigne Alte, 18</li>
+              <li>Valdobbiadene (TV)</li>
+              <li>Italia</li>
+              <li>+39 000 000 0000</li>
+              <li>info@silvanusproject.example.com</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Logo + Social aligned at the bottom -->
+        <div class="footer-bottom-row">
+          <div class="footer-logo">
+            <img src="img/silvanusproject-logo.svg" alt="Silvanus Project Logo">
+          </div>
+
+          <div class="footer-social">
+            <h3>Follow us on social media</h3>
+            <div class="social-icons">
+              <a href="#" aria-label="Instagram">IG</a>
+              <a href="#" aria-label="Facebook">FB</a>
+              <a href="#" aria-label="LinkedIn">IN</a>
+              <a href="#" aria-label="YouTube">YT</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-right">
+        <h3>request information</h3>
+        <form name="infoForm" onsubmit="return handleFormSubmit(event)">
+          <div class="form-row">
+            <input type="text" name="nome" placeholder="Nome" required>
+            <input type="text" name="cognome" placeholder="Cognome" required>
+          </div>
+          <input type="email" name="email" placeholder="Email" required>
+          <textarea name="messaggio" placeholder="Messaggio" rows="4" required></textarea>
+          <button type="submit">Send</button>
+        </form>
+        <p id="form-feedback"></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  /* Filtra gli articoli per stagione mostrando/nascondendo le card */
+  function filterSeason(season, clickedBtn) {
+    const cards = document.querySelectorAll(".journal-card");
+    const buttons = document.querySelectorAll(".filter-btn");
+
+    buttons.forEach(function (btn) {
+      btn.classList.remove("active");
+    });
+    clickedBtn.classList.add("active");
+
+    cards.forEach(function (card) {
+      if (season === "all" || card.dataset.season === season) {
+        card.style.display = "flex";
+      } else {
+        card.style.display = "none";
+      }
+    });
+  }
+
+  /* Apre o chiude il paragrafo extra dentro una card */
+  function toggleNote(noteId, btn) {
+    const note = document.getElementById(noteId);
+    if (note.hidden) {
+      note.hidden = false;
+      btn.textContent = "Show less";
+    } else {
+      note.hidden = true;
+      btn.textContent = "Read field note";
+    }
+  }
+</script>
+
+</body>
+</html>
