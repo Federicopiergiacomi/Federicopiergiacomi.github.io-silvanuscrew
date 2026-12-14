@@ -908,3 +908,29 @@ h1, h2, h3 {
 .cookie-banner:empty {
   display: none;
 }
+
+
+/* Fix form on mobile */
+@media (max-width: 768px) {
+
+  .footer-right {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .footer-right form {
+    width: 100%;
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+
+  .footer-right input,
+  .footer-right textarea {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+  }
+
+}
