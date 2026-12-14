@@ -1,156 +1,261 @@
 ---
 title: "Silvanuscrew"
-subtitle: "Trained crews for steep vineyards — Web Architecture, CSS & Interactivity"
+subtitle: "B2B platform of trained, regularly employed crews for heroic viticulture"
 author: "Federico Piergiacomi"
+date: "Web Communication – project presentation"
+lang: en
 ---
 
-# Silvanuscrew
-### Trained Crews for Heroic Viticulture
+## The concept: from fixed to variable cost
 
-* **Project:** B2B platform providing trained, legally employed crews for vineyards on slopes **> 30%**
-* **Target Audience:** Small family wineries (**1–5 hectares**) lacking year-round saturated staff
-* **Main Goal:** Generate B2B leads through strategic CTAs and a dedicated contact form (`#contact`)
+- **For whom:** micro wine businesses of 1–5 ha, no stable staff, small budget
+- **Idea:** "hero" crews work for you only when needed, and you pay only those hours
+- **Included:** training, safety, PPE and replacements
 
----
+::: notes
+Alternatives considered: the Exoviti product (Tecnovict) and sites about harvesting robots (discarded: many well-made sites already exist, e.g. the Bacchus project). The most interesting candidate was the crew platform.
+Variable cost: you don't hire them for the whole year. This avoids off-season payroll, recruiting, training and contract paperwork (About us text).
+:::
 
-## Visual Choices: Color Palette
+## The B2B need and the gangmastering issue
 
-Defined via CSS custom properties (`:root`) in `mystyle.css` to convey B2B reliability, avoiding classic wine-shop clichés:
+- **Manual work:** about 600 h/ha per year on steep hills vs about 150 on flat land
+- **Seasonal peaks:** pruning, tying, suckering, hand harvest
+- **Safety:** hillside training, full equipment and insurance
+- **No *caporalato*:** crews are regularly employed, with contracts and protections
 
-* **60% Primary (`--sil-primary: #EEF1EC` — Light Stone):** Dominant background echoing stone terraces; ensures visual breathing room and high readability
-* **30% Secondary (`--sil-secondary: #1F4E3D` — Deep Forest Green):** Represents mountain slopes; used for headings, subpage heroes, badges, and footer headings (`h3`)
-* **10% Accent (`--sil-accent: #C85A17` — Operational Copper):** Directs visual hierarchy to CTAs (`.hero-cta`), article links, `.active` nav state, review stars, and `.site-footer` background
-* **Ink (`--sil-ink: #18201C`):** High-contrast dark text; `.cookie-banner:empty` hides the top bar when unused
-![topbar and hero image with contents](presentation/topbar_hero.jpg){width=60%}
+::: notes
+The 600 vs 150 hours/ha figure is in the second card of the home page (e.g. Valdobbiadene). Gangmastering is an explicit warning in the project notes: that is why the site states clearly that crews are regularly employed (About us and Travel blogs).
+:::
 
----
+## Colour palette: the 60-30-10 scheme
 
-## CSS Architecture & Course Principles
+| Share | Colour | Role |
+|:--|:--|:--|
+| **60%** | <span style="background:#EEF1EC;border:1px solid #18201C">&nbsp;&nbsp;&nbsp;&nbsp;</span> `#EEF1EC` | Light stone: base |
+| **30%** | <span style="background:#1F4E3D;border:1px solid #18201C">&nbsp;&nbsp;&nbsp;&nbsp;</span> `#1F4E3D` | Forest green: identity |
+| **10%** | <span style="background:#C85A17;border:1px solid #18201C">&nbsp;&nbsp;&nbsp;&nbsp;</span> `#C85A17` | Copper/amber: actions |
+| Text | <span style="background:#18201C;border:1px solid #18201C">&nbsp;&nbsp;&nbsp;&nbsp;</span> `#18201C` | Sil-ink: dark text |
 
-* **Single External Stylesheet (`mystyle.css`):** Links all four HTML pages to ensure cross-site consistency (*Cultural Digital Twin*) while separating structure from presentation (*CSS Zen Garden*)
-* **Fluid & Accessible Typography:**
-  * `rem` units (`1rem = 16px` root) scale proportionally with user browser accessibility settings
-  * `clamp()` on `h1` and `h2` enables smooth fluid scaling across viewports
-  * `max-width` (`65ch` / `70ch`) caps line length for comfortable reading
-* **Responsive Layout & Quality:** Built with Flexbox, a `@media (max-width: 768px)` breakpoint, and validated via **W3C**
+::: notes
+Primary 60%: recalls stone and terraces in a light, clean way; gives content room to breathe and makes text easy to read.
+Secondary 30%: balances the light base and recalls the natural environment and the slopes in a sober, reliable way; suited to hero, headers and key blocks.
+Accent 10%: guides the eye to CTAs and points of interest; used in targeted portions it keeps the visual hierarchy clear.
+:::
 
----
+## Why this palette 
 
-## Cross-Page Components: Navbar (`.site-topbar`)
+- **Operational B2B:** it must convey order, concreteness and reliability
+- No classic winery imagery; 3-colour scheme from class (*54-design-landing*)
+- Forest-green hero (`--sil-secondary`), light text, copper CTA
 
-Identical across all pages with `position: sticky; top: 0; z-index: 30`:
+::: notes
+An overly decorative or "classic wine bar" look would distract from the operational value of the service.
+:::
 
-* **3-Zone Flexbox Layout (`display: flex; justify-content: space-between; align-items: center`):**
-  1. **Left (`.site-logo`):** Clickable logo linking to `index.html` (`height: 36px; width: auto`)
-  2. **Center (`.site-nav ul`):** `display: flex; gap: 1.5rem; list-style: none`; current page highlighted with `.active` and `aria-current="page"` in `#C85A17`
-![site topbar](presentation/topbar.png){width=60%}
-  3. **Right (`.nav-cta`):** *Contact us* button (`#contact`) in `#1F4E3D`
-* **Mobile (`<= 768px`):** Reduced padding/gaps (`1rem` / `1.1rem`) and `.nav-cta` hidden (`display: none`) to avoid crowding
+## CSS architecture: a hand-written external stylesheet
 
----
+- One `mystyle.css` for every page: consistency, navbar and footer edited in one place
+- **Cultural digital twin:** the site as the project's digital identity
+- **CSS Zen Garden:** the stylesheet gives the character, the structure stays separate
+- Identity changes **without rewriting the HTML**
 
-## Cross-Page Components: Footer (`.site-footer`)
+::: notes
+How to justify it orally: (a) content and presentation kept separate; (b) the 3-colour scheme applied consistently; (c) Flexbox without overloading the code; (d) full mastery of every line of CSS, verified with the W3C validator on the published page. The viewport meta tag ensures correct adaptation to different screens.
+:::
 
-Full-width `--sil-accent` (`#C85A17`) container split into two Flexbox columns (`.footer-container`, stacked below `768px`):
-![Footer](presentation/footer.png){width=60%}
+## CSS tools from the course
 
-* **Left Column (`.footer-left`):**
-  * *Company* links (`about-us.html`, `happy-consumers.html`, `travel-blogs.html`) and *Contacts* (Valdobbiadene)
-  * `.footer-bottom-row` (`display: flex; align-items: flex-end; gap: 75px; margin-top: 48px`) aligns `.footer-logo` and `.footer-social` (`IG`, `FB`, `IN`, `YT`)
-* **Right Column (`.footer-right`):** *Request information* form handled by `handleFormSubmit(event)` (`event.preventDefault()`, `.trim()` validation, live confirmation in `#form-feedback`, and `form.reset()`)
+- **`rem`:** relative to the `<html>` font-size (16px → `2rem` = 32px)
+- **`ch`:** `max-width: 65ch` on the articles intro
+- **`clamp()`:** fluid title in the About us hero
+- **Flexbox** and **`@media` at `768px`**
+- **W3C validation** on the published page
 
----
+::: notes
+rem: proportioned type scale that respects the user's accessibility settings; 3.2rem ≈ 51.2px.
+65ch: about 65 characters per line makes reading comfortable; it is a relative unit, so it adapts if the font size changes. The About us hero paragraph uses 60ch.
+[CSS detail not present in the attachments: the exact clamp() values are in mystyle.css]
+:::
 
-## Home (`index.html` — Part 1): Hero & Articles
+## Navbar: three zones
 
-* **Hero Section (`<header class="hero-silvanus">`):**
-  * `min-height: 75vh; display: flex; align-items: center` vertically centers the hero copy
-  * Semi-transparent `linear-gradient(rgba(24, 32, 28, 0.58), ...)` over `img/hero-image.jpg` guarantees contrast for light `#EEF1EC` text
-* **Articles Section (`.articles-section`):**
-![articles](presentation/home_articles.png)
-  * Semantic `<section>` (`aria-labelledby="articles-heading"`) with 3 `<article class="article-card">` blocks (CERVIM criteria, ~600 vs. ~150 manual hours, mountain territories)
-  * `.articles-flex` (`display: flex; flex-wrap: wrap; gap: 1.75rem`), cards sized with `flex: 1 1 300px`, uniform images (`height: 200px; object-fit: cover`), and bottom-aligned links via `margin-top: auto`
+- Logo · links · "Contact us" button
+- `display: flex; justify-content: space-between; align-items: center; gap: 1.5rem`
+- Translucent band `rgba(238, 241, 236, 0.88)` + thin border
+- `.active` marks the current page; CTA hidden below `768px`
 
----
+![Navbar screenshot](imgs/topbar.png){width=100%}&nbsp;
 
-## Home (`index.html` — Part 2): Our Goal
+::: notes
+`gap: 1.5rem` = 24px. The border is `rgba(31, 78, 61, 0.12)`. The transparency reuses the primary `#EEF1EC`, so the bar doesn't stand out as a hard block. The logo has `height: 36px; width: auto`. The links use `list-style: none` and `flex-wrap: wrap`; accent `#C85A17` on `:hover` and `:focus-visible`. The current page also has `aria-current="page"`.
+:::
 
-* **Semantic Anchor Section (`<section id="objective" class="objective-section">`):**
-  * Directly reachable via `#objective` anchor links on a `#e6e4df` background
-  * `.objective-container`: `display: flex; align-items: center; gap: 60px`
-* **50/50 Balance & Responsive Behavior:**
-  * Both `.objective-image` and `.objective-content` use `flex: 1` for an exact **50% / 50%** split, vertically centered
-  * Highlights *human support* and operational flexibility, paired with a pill-shaped CTA button `.btn-objective` (`border-radius: 50px`)
-  * Below **768px**: `flex-direction: column` stacks image and text
+## Footer: structure
 
----
+- `.footer-left` (links, contacts, bottom row) + `.footer-right` (form)
+- **`.footer-bottom-row`:** logo and social side by side, `display: flex; gap: 24px; align-items: center`
+- Same footer on all four pages; `id="contact"` is the CTA target
 
-## About Us (`about-us.html` — Part 1): Hero & Crew Photo
+![Footer screenshot](imgs/footer.png){height=260px}&nbsp;
 
-* **Compact Page Hero (`.about-hero`):**
-  * Deep forest green (`--sil-secondary`) background with fluid `<h1>` (`clamp(2.1rem, 4.5vw, 3.3rem)`) and B2B subtitle (`max-width: 70ch`) inside `.about-container` (`max-width: 1040px`)
-* **Group Photo Frame (`<figure class="crew-photo-frame">`):**
-  * Wraps `img/crew-group.jpg` with a semantic `<figcaption>`
-  * Uses `width: 100%; max-height: 460px; object-fit: cover; object-position: top` to fill the frame without cropping workers' heads at the top
+::: notes
+Steps: 1) bottom row with logo and social in the same div; 2) flex with gap; 3) vertical centring; 4) old margins reset on `.footer-social` and `.footer-logo` so they don't add up.
+[CSS detail not present in the attachments: exact rules of .footer-container]
+:::
 
----
+## Footer: the form
 
-## About Us (`about-us.html` — Part 2): Value Proposition
+- Form `infoForm`: name, surname, email, message, all `required`
+- `preventDefault()`, fields read with `.trim()`, `alert` if one is empty
+- Otherwise: thank-you in `#form-feedback`, then `form.reset()`
+- No server: handled in the browser's memory
 
-* **Centered Intro (`.crew-intro`):**
-  * `max-width: 860px; margin: 0 auto 2.5rem; text-align: center`
-  * Details slope-specific training, PPE/safety gear, insurance, crew badges, and regular employment
-* **Two-Column Flexbox Breakdown (`.crew-columns`):**
-  * `display: flex; gap: 2.5rem` with two equal `.crew-column` blocks (`flex: 1`), stacked below `768px`:
-    1. *What our crews offer:* pruning, tying, suckering, hand harvest, pay-per-use slope tools, and transparent hour reports
-    2. *Added value for your winery:* variable hourly cost for 1–5 ha estates without off-season payroll or paperwork
+::: notes
+The alert and the confirmation message are in Italian. Possible evolution: PHP to collect emails (note "94-php" in myproject.pdf), which would make the form the main CTA and objective of the page.
+:::
 
----
+## Home: the hero
 
-## Happy Consumers (`happy-consumers.html` — Part 1): Layout & `<span>`
+- Vineyard photo + semi-transparent `linear-gradient` overlay → readable light text in any light
+- `display: flex; align-items: center` centres the text; CTA in `#C85A17`
 
-* **B2B Reviews Container (`.reviews-box`):** White rounded card featuring an aggregate rating bar (`4.8`, `98% satisfied estates`) and 3 `<article class="review-card">` items in `.reviews-flex` (`display: flex; flex-wrap: wrap; gap: 1.5rem`)
-* **Semantic Inline Styling with `<span>`:**
-  * Used to target granular inline text without breaking flow: `.reviews-score`, `.review-date`, client roles inside `.review-author`, and `.star-muted` for the dimmed 5th star in 4/5 reviews
-  * Author avatars built purely in CSS via `.author-initials` (`border-radius: 50%`)
+![Topbar and hero screenshot](imgs/topbar_hero.png){height=300px}&nbsp;
 
----
+::: notes
+Hero H1: "Trained crews for steep vineyards." Title, subtitle and button use the agreed palette: `#EEF1EC` for light text and `#C85A17` for the action accent.
+:::
 
-## Happy Consumers (`happy-consumers.html` — Part 2): HTML Entities
+## Home: articles and *Our Goal*
 
-* **Why HTML Entities Instead of External Icon Libraries:**
-  * `&#9733;` renders solid stars (`★`), styled with `.star-muted` when inactive
-  * `&ldquo;` and `&middot;` render typographic quotation marks and middle-dot separators (`·`)
-* **Technical Benefits:**
-  * Zero external icon fonts or extra image requests
-  * Consistent cross-platform rendering and clean **W3C HTML validation**
+- Three `<article>` cards in `.articles-flex` (`flex: 1 1 300px`, `gap: 1.75rem`)
+- `object-fit: cover` on images; `margin-top: auto` keeps links at the bottom
+- *Our Goal* (`#objective`): two 50/50 columns with `flex: 1`, pill button
 
----
+![Home articles screenshot](imgs/home_articles.png){height=280px}&nbsp;
 
-## Travel Blogs (`travel-blogs.html` — Part 1): Editorial & Filters
+::: notes
+Articles: `<section aria-labelledby>`; cards on CERVIM criteria, manual hours vs flat land, territories and seasonal work. `.articles-flex` uses `flex-wrap: wrap`; `.article-body` is a flex column, so `margin-top: auto` pushes the link down even if a description has an extra line.
+Our Goal: `.objective-container` with `display: flex; align-items: center; gap: 60px`; `.btn-objective` is an `<a>` set to `inline-block` with `border-radius: 50px`; below `768px` it switches to `flex-direction: column`. Keywords in bold: human support, operational flexibility, reliability.
+:::
 
-* **Featured Horizontal Post (`.featured-post`):** Two-column Flexbox layout (`display: flex; flex-wrap: wrap`) pairing `.featured-media` (`img/sunset-vineyard.jpg`) and `.featured-body`
-* **Interactive Seasonal Filter Bar (`.season-filters`):**
-  * Five `.filter-btn` buttons (`All`, `Winter`, `Spring`, `Summer`, `Autumn`) wired via `onclick="filterSeason('...', this)"`
-  * 2×2 Flexbox grid `.journal-flex` (`display: flex; flex-wrap: wrap; gap: 1.75rem`) containing 4 `.journal-card` articles tagged with `data-season`
+## About Us: hero and team photo
 
----
+- Compact forest-green hero (`--sil-secondary`), `clamp()` on the title
+- `.about-container`: `max-width: 1040px; margin: 0 auto`
+- `.crew-photo-frame`: `object-fit: cover` fills the frame, `object-position: top` avoids cropping the top
 
-## Travel Blogs (`travel-blogs.html` — Part 2): JavaScript Logic
+![About us screenshot](imgs/about_us.png){height=280px}&nbsp;
 
-* **`filterSeason(season, clickedBtn)`:**
-  * Queries all `.journal-card` and `.filter-btn` elements via `document.querySelectorAll`
-  * Resets active states using `forEach` + `classList.remove("active")` and highlights `clickedBtn` with `classList.add("active")`
-  * Checks `season === "all" || card.dataset.season === season`: sets `card.style.display = "flex"` (preserving Flexbox card layout) or `"none"`
-* **`toggleNote(noteId, btn)`:** Toggles the `hidden` attribute on expandable field notes (`#note-featured`, `#note-1`–`#note-4`) and switches button text between `"Read field note"` and `"Show less"`
+::: notes
+`<h1>` "Our heroic team" + subtitle on the target (micro-wineries on slopes > 30%). The photo is inside a `<figure>` with `<figcaption>`; the image has `display: block; width: 100%; max-height: 460px`.
+[CSS detail not present in the attachments: clamp() values in the hero]
+:::
 
----
+## About Us: introduction and two columns
 
-## HTTP State Management with Cookies (`index.html`)
+- `.crew-intro` centred: training, safety equipment and insurance, badge, regular employment
+- `.crew-columns`: two Flexbox columns, stacked below `768px`
+- **Offer:** seasonal peaks, pay-per-use tools, hours report
+- **Added value:** pay only the hours you need → variable cost
 
-* **Why Cookies Alongside the Footer Form?**
-  * HTTP/HTTPS is **stateless**: the footer form handles one-off inquiries (and resets via JS), whereas cookies persist visitor identity across page reloads and sessions
-* **Core Functions:**
-  * `checkCookie()`: runs on load, reads `getCookie("username")`; greets returning users in `#cookie-greeting` or prompts new visitors and stores their name for **365 days** via `setCookie()`
-  * `getCookie(cname)`: decodes `document.cookie`, splits pairs with `.split(";")`, strips whitespace with `.trim()`, matches `cname + "="` via `.indexOf()`, and extracts the value with `.substring()`
-```[cite: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 21, 27, 28, 29, 30, 34, 35, 36, 37, 38]
+::: notes
+`.crew-intro`: `text-align: center; max-width: 860px`. `.crew-columns`: `display: flex; gap: 2.5rem`, `.crew-column { flex: 1 }`. For the oral: photo with caption, centred introduction and two Flexbox columns that stack on narrow screens.
+:::
+
+## Happy Consumers: structure
+
+- Hero like About Us (`.about-hero`)
+- Summary bar: 4.8, stars, "98% satisfied estates" (labelled *Illustrative summary*)
+- Three `<article class="review-card">` side by side with Flexbox
+
+![Happy consumers screenshot](imgs/happy_consumers.png){height=280px}&nbsp;
+
+::: notes
+Each card has stars and date, a quote, and the author with initials and role. The cards sit in `.reviews-flex` inside `.reviews-box`.
+:::
+
+## Happy Consumers: HTML entities
+
+- **`<span>`:** neutral inline container, no line break; a hook to style a small piece of text
+- Uses: a single star, the grey last star (`.star-muted`), the date, the role
+- **Entities:** `&#9733;` → ★ · `&ldquo;` → “ · `&middot;` → ·
+- No external libraries: portability and safe W3C validation
+
+::: notes
+`<span>` has no meaning of its own; the semantic tags on the page are `<section>` and `<article>`. With `<meta charset="utf-8">` you could paste ★ directly, but the entity avoids display or validation problems on other computers.
+:::
+
+## Travel Blogs: structure
+
+- Featured post in two Flexbox columns; "Read field note" → `toggleNote()` (`hidden` attribute)
+- *Seasonal Field Journal*: 4 `.journal-card` cards in a 2×2 grid
+- Five filters: All, Winter, Spring, Summer, Autumn
+
+![Seasonal filters screenshot](imgs/seasonal_filters.png){height=240px}&nbsp;
+
+::: notes
+toggleNote: `document.getElementById(noteId)` gets the hidden paragraph, checks whether `note.hidden` is true or false and flips it, updating the button text with `btn.textContent` between "Read field note" and "Show less".
+[CSS detail not present in the attachments: rules of .featured-post and .journal-flex]
+:::
+
+## Travel Blogs: the javascript filter
+
+```javascript
+function filterSeason(season, clickedBtn) {
+  const cards = document.querySelectorAll(".journal-card");
+  const buttons = document.querySelectorAll(".filter-btn");
+  buttons.forEach(function (btn) { btn.classList.remove("active"); });
+  clickedBtn.classList.add("active");
+  cards.forEach(function (card) {
+    if (season === "all" || card.dataset.season === season) {
+      card.style.display = "flex";
+    } else {
+      card.style.display = "none";
+    }
+  });
+}
+```
+
+- Each card has `data-season`; each button calls `filterSeason('spring', this)`
+- `display: flex` (not `block`) because `.journal-card` uses Flexbox
+
+::: notes
+In three sentences: each article has a data-season attribute in the HTML. On click, filterSeason uses querySelectorAll to get buttons and cards, moves the .active class with classList and, with a forEach loop and an if/else, shows with style.display = 'flex' only the cards of the chosen season (or all with 'all'), hiding the others with 'none'.
+The page reloads nothing: the 4 cards are already in the HTML.
+:::
+
+## Cookies: why remember the visitor
+
+- HTTP/HTTPS is **stateless**
+- A cookie is a name-value pair in the browser: `username`, **365 days**
+- Next visit → welcome-back greeting
+- The footer form saves nothing for later visits; the cookie recognises even who never fills it in
+
+::: notes
+The cookie is present only in `index.html`. The greeting appears in `#cookie-greeting`.
+:::
+
+## Cookies: the functions
+
+- **`setCookie(cname, cvalue, exdays)`:** expiry in ms, `path=/`
+- **`checkCookie()`:** cookie found → welcome back; otherwise `prompt()` → `setCookie("username", user, 365)`
+- The console shows the available cookies
+
+![Console showing the cookies](imgs/cookie_console.png){height=220px}&nbsp;
+
+::: notes
+Expiry = today + `exdays * 24 * 60 * 60 * 1000` ms. If the visitor cancels the prompt or leaves it empty, the site is not blocked. The console line is `console.log("Now, the available cookies are:", document.cookie)`; `checkCookie();` is called at the end of the script.
+:::
+
+## Cookies: `getCookie(cname)`
+
+- `document.cookie` is **one string**, cookies separated by `;`
+- `.split(";")` → array; `.trim()` removes spaces
+- `indexOf(name) === 0` finds the cookie, `substring(...)` extracts the value
+- Not found → `return ""`
+
+::: notes
+Example string: `"username=Marco; tema=verde"`. `name = cname + "="`, and `decodeURIComponent(...)` decodes special characters.
+In two sentences: document.cookie returns all cookies in a single string separated by semicolons. getCookie splits the string with .split(";"), loops over the elements, looks for the one starting with cname + "=" and extracts its value; if it doesn't find it, it returns an empty string.
+:::
